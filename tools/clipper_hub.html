@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speed Clipper · Hub</title>
+  <style>
+    :root {
+      --bg0: #0c1118;
+      --bg1: #141c28;
+      --ink: #e8eef7;
+      --muted: #8fa0b8;
+      --accent: #3d9cf0;
+      --ok: #3ecf8e;
+      --warn: #e6b84d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #1a3355 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #1e2a22 0%, transparent 50%),
+        linear-gradient(165deg, var(--bg0), var(--bg1));
+      padding: 2.5rem 1.25rem 3rem;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.35rem;
+    }
+    .sub { color: var(--muted); margin: 0 0 2rem; line-height: 1.45; }
+    .grid { display: grid; gap: 0.85rem; }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    a.card:hover {
+      border-color: rgba(61,156,240,0.45);
+      background: rgba(61,156,240,0.08);
+      transform: translateY(-1px);
+    }
+    .name { font-weight: 650; font-size: 1.05rem; }
+    .desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
+    .tag {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ok);
+    }
+    .tag.cloud { color: var(--accent); }
+    .tag.wait { color: var(--warn); }
+    footer {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    code { color: #c5d6ef; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Speed Clipper</h1>
+    <p class="sub">Local Shorts hub for IShowSpeed / Ducky Bhai. Overnight batch is writing clips to <code>output/review</code>.</p>
+    <div class="grid">
+      <a class="card" href="http://localhost:8000" target="_blank" rel="noopener">
+        <div class="name">AutoClip</div>
+        <div class="desc">Local clipper UI (when <code>autoclip serve</code> is up).</div>
+        <span class="tag wait">localhost:8000</span>
+      </a>
+      <a class="card" href="http://localhost:5175" target="_blank" rel="noopener">
+        <div class="name">OpenShorts</div>
+        <div class="desc">Docker OpusClip alternative — needs Docker + Gemini key in Settings.</div>
+        <span class="tag wait">localhost:5175</span>
+      </a>
+      <a class="card" href="https://clip.opus.pro" target="_blank" rel="noopener">
+        <div class="name">OpusClip</div>
+        <div class="desc">Cloud SaaS — sign in and upload videos you have rights to.</div>
+        <span class="tag cloud">clip.opus.pro</span>
+      </a>
+      <a class="card" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">
+        <div class="name">Review UI</div>
+        <div class="desc">Approve / reject with video preview (<code>scripts\open_review_ui.ps1</code>). CLI still works: <code>python review_clips.py</code>.</div>
+        <span class="tag">localhost:8765</span>
+      </a>
+    </div>
+    <footer>
+      Credentials still needed: <strong>Gemini API key</strong> for OpenShorts;
+      <strong>OpusClip account</strong> for cloud. AutoClip / speed-clipper can use local Ollama (<code>qwen2.5:7b</code>).
+      Overnight: <code>scripts/overnight_batch.py --target 100</code> with FAST reframe + FAST LLM.
+    </footer>
+  </main>
+</body>
+</html>

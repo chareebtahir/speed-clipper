@@ -1,0 +1,48 @@
+YouTube Data API v3 — OAuth setup (do this once)
+
+1) Open https://console.cloud.google.com/ and sign in with the Google account
+   that owns (or can manage) the YouTube channel you will upload Shorts to.
+
+2) Create a project
+   - Click the project dropdown (top bar) → New Project
+   - Name: SpeedClipper (or anything)
+   - Create
+
+3) Enable the YouTube Data API v3
+   - APIs & Services → Library
+   - Search: YouTube Data API v3
+   - Open it → Enable
+
+4) Configure the OAuth consent screen
+   - APIs & Services → OAuth consent screen
+   - User type: External (unless you have a Google Workspace org)
+   - App name: Speed Clipper
+   - User support email: your email
+   - Developer contact: your email
+   - Save
+   - Scopes → Add or remove scopes → add:
+       https://www.googleapis.com/auth/youtube.upload
+   - Test users → Add your Google account email
+   - Save
+
+5) Create OAuth Desktop credentials
+   - APIs & Services → Credentials → Create Credentials → OAuth client ID
+   - Application type: Desktop app
+   - Name: SpeedClipper Desktop
+   - Create → Download JSON
+
+6) Save the downloaded file as:
+     D:\speed-clipper\credentials\client_secret.json
+
+7) First real upload will open a browser window asking you to allow access.
+   After you approve, credentials/token.json is created automatically.
+
+Quota notes
+- Default daily quota is usually 10,000 units.
+- Each videos.insert costs about 1,600 units → roughly 6 uploads/day.
+- config.yaml → youtube.daily_upload_limit defaults to 5 to stay safe.
+- Request a quota increase in Google Cloud if you need more.
+
+Privacy
+- config.yaml → youtube.privacy_status is "private" by default.
+- Change to "unlisted" or "public" when you are ready.

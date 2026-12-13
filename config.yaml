@@ -1,0 +1,234 @@
+dry_run: true
+channels:
+- id: ishowspeed
+  name: IShowSpeed
+  channel_url: https://www.youtube.com/@IShowSpeed/videos
+  live_url: https://www.youtube.com/@IShowSpeed/live
+  shorts_url: https://www.youtube.com/@IShowSpeed/shorts
+  credit_line: Clipped from IShowSpeed — used with written permission.
+  language: en
+  caption_script: latin
+  enabled: true
+  scoring_weights:
+    anger: 0.15
+    funny: 0.3
+    emotional: 0.15
+    shocking: 0.25
+    excitement: 0.15
+    swearing: 0.1
+- id: mrbeast
+  name: MrBeast
+  channel_url: https://www.youtube.com/@MrBeast/videos
+  live_url: https://www.youtube.com/@MrBeast/live
+  shorts_url: https://www.youtube.com/@MrBeast/shorts
+  credit_line: Clipped from MrBeast — fair-use highlight / review only.
+  language: en
+  caption_script: latin
+  enabled: true
+  scoring_weights:
+    anger: 0.05
+    funny: 0.2
+    emotional: 0.25
+    shocking: 0.25
+    excitement: 0.25
+    swearing: 0.0
+- id: kaicenat
+  name: Kai Cenat
+  channel_url: https://www.youtube.com/@kaicenat/videos
+  live_url: https://www.youtube.com/@kaicenat/live
+  shorts_url: https://www.youtube.com/@kaicenat/shorts
+  credit_line: Clipped from Kai Cenat — fair-use highlight / review only.
+  language: en
+  caption_script: latin
+  enabled: true
+  scoring_weights:
+    anger: 0.15
+    funny: 0.3
+    emotional: 0.15
+    shocking: 0.2
+    excitement: 0.2
+    swearing: 0.1
+- id: togivlogs
+  name: TOGI
+  channel_url: https://www.youtube.com/@TOGI/videos
+  live_url: https://www.youtube.com/@TOGI/live
+  shorts_url: https://www.youtube.com/@TogiVlogs/shorts
+  credit_line: Clipped from TOGI — fair-use highlight / review only.
+  language: en
+  caption_script: latin
+  enabled: false
+  scoring_weights:
+    anger: 0.05
+    funny: 0.25
+    emotional: 0.2
+    shocking: 0.2
+    excitement: 0.3
+    swearing: 0.0
+- id: duckybhai
+  name: Ducky Bhai
+  channel_url: https://www.youtube.com/@DUCKYBHAI/videos
+  live_url: https://www.youtube.com/@DUCKYBHAI/live
+  shorts_url: https://www.youtube.com/@DUCKYBHAI/shorts
+  credit_line: Clipped from Ducky Bhai — used with written permission.
+  language: hi
+  caption_script: roman_hinglish
+  enabled: false
+  scoring_weights:
+    anger: 0.3
+    funny: 0.25
+    emotional: 0.1
+    shocking: 0.15
+    excitement: 0.1
+    swearing: 0.35
+capture:
+  lookback_videos: 60
+  skip_live: true
+  download_format: '1080'
+  download_chat: false
+clipping:
+  candidates_per_stream: 60
+  keep_top: 30
+  min_clip_seconds: 15
+  max_clip_seconds: 40
+  # Pro clipper cut: open hook_lead_seconds before the loudest reaction, end once it
+  # dies down; aim for target_clip_seconds (under ~30s holds viewers best).
+  pro_cut: true
+  hook_lead_seconds: 1.5
+  target_clip_seconds: 28
+  window_seconds: 40
+  window_hop_seconds: 10
+  aspect_ratio: '9:16'
+  context_before_seconds: 3
+  context_after_seconds: 5
+  min_viral_score: 15
+signals:
+  transcript_weight: 0.28
+  audio_energy_weight: 0.28
+  emotion_weight: 0.12
+  chat_weight: 0.12
+  visual_weight: 0.1
+  text_flag_weight: 0.1
+  use_yolo: false
+  whisper_backend: faster-whisper
+  whisper_model: tiny
+  whisper_model_path: models/models--Systran--faster-whisper-tiny/snapshots/d90ca5fe260221311c53c58e660288d3deb8d356
+  whisper_model_light: tiny
+  whisper_device: cpu
+  force_large_on_cpu: false
+  emotion_model: ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition
+  emotion_enabled: false
+  reaction_words:
+  - LMAO
+  - NO WAY
+  - WTF
+  - OMG
+  - LET'S GO
+  - BRO
+  - DEAD
+  - SCREAMING
+  - OH MY GOD
+  - INSANE
+  - CRAZY
+edit:
+  hook_words_min: 3
+  hook_words_max: 6
+  hook_display_seconds: 2.0
+  caption_style: dynamic
+  caption_script_default: latin
+  face_tracker: mediapipe
+  gameplay_layout: blur_bg
+  loudnorm: true
+  loudnorm_i: -14
+  loudnorm_tp: -1.5
+  loudnorm_lra: 11
+  trim_filler: true
+  bleep_swearing: false
+  bleep_freq_hz: 1000
+  bleep_pad_ms: 80
+packaging:
+  title_options: 3
+  platforms:
+  - youtube_shorts
+  - instagram
+  - tiktok
+  - facebook
+  thumbnail: true
+  bilingual_prompts: true
+live:
+  enabled: true
+  chunk_seconds: 60
+  finish_wait_min_seconds: 20
+  finish_wait_max_seconds: 45
+  high_score_threshold: 0.55
+  context_before_seconds: 4
+  context_after_seconds: 6
+  notify_desktop: true
+  overlap_dedupe_ratio: 0.45
+  max_queue_lag_chunks: 2
+  recorder: auto
+  max_height: 1080
+retention:
+  raw_max_age_hours: 48
+  cleanup_on_hub_start: true
+risk:
+  flag_strong_language: true
+  flag_adult_double_meaning: true
+  flag_violence_smashing: true
+  flag_sensitive_emotional: true
+  show_platform_warnings: true
+  platform_warning: 'Flagged clips may be age-restricted or demonetized on YouTube,
+    Instagram, TikTok, and Facebook. Review carefully before approving.
+
+    '
+llm:
+  provider: none
+  ollama_model: qwen2.5:7b
+  ollama_base_url: http://127.0.0.1:11434
+  openai_model: gpt-4o-mini
+  gemini_model: gemini-2.0-flash
+  bilingual: false
+  cost_per_1k_input_tokens:
+    openai: 0.00015
+    gemini: 7.5e-05
+    ollama: 0.0
+  cost_per_1k_output_tokens:
+    openai: 0.0006
+    gemini: 0.0003
+    ollama: 0.0
+upload:
+  youtube: true
+  instagram: false
+  tiktok: false
+  facebook: false
+  daily_quota_units: 10000
+  upload_cost_units: 1600
+  max_retries: 5
+  delete_local_after_both: false
+# Studio UI auto-upload (Profile 4 / zs) after the clipping factory approves a Short
+studio_auto:
+  enabled: true
+  poll_seconds: 20
+  retry_cooldown_seconds: 90
+  # Titles: pack_from_transcript (emoji + spoken hook + #Shorts/#creator/#Viral)
+  # Schedule: next free 1:00 / 2:00 / 3:00 / 4:00 PM PKT slot
+# YouTube-only Studio uploader (dual_upload_on_approve.py --platforms youtube)
+dual_upload:
+  enabled: true
+  platforms: youtube
+  tiktok_from_zero: false
+  delete_after_both: false
+learning:
+  enabled: true
+  reweight_weekly: true
+  min_samples_before_reweight: 20
+paths:
+  data_dir: data
+  output_dir: output
+  logs_dir: logs
+  credentials_dir: credentials
+  processed_log: data/processed.json
+  jobs_dir: data/jobs
+  learning_dir: data/learning
+  live_dir: data/live
+schedule:
+  every_hours: 4

@@ -1,0 +1,39 @@
+# Core
+PyYAML>=6.0
+requests>=2.31
+python-dotenv>=1.0
+yt-dlp>=2024.1.1
+rich>=13.0
+numpy>=1.26
+
+# Transcription
+faster-whisper>=1.0.0
+# Optional: pip install whisperx  (better word alignment when CUDA available)
+
+# Multi-signal scoring
+librosa>=0.10.0
+soundfile>=0.12.0
+scenedetect[opencv]>=0.6.0
+opencv-python>=4.8.0,<5
+
+# Emotion (optional — heuristic fallback if missing)
+# torch
+# torchaudio
+# transformers
+
+# LIVE mode
+streamlink>=6.0.0
+plyer>=2.1.0
+
+# Face-aware reframe (falls back to center/blur crop if missing)
+mediapipe>=0.10.0
+# Optional YOLO: pip install ultralytics
+
+# YouTube Data API v3
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.2.0
+google-auth-oauthlib>=1.2.0
+
+# Optional cloud LLMs
+openai>=1.0.0
+google-genai>=1.0.0
